@@ -56,7 +56,7 @@ namespace RT.PropellerApi
                 catch (Exception e)
                 {
                     log.Error("Error saving settings for module {0}:".Fmt(settings.Modules[0].ModuleName));
-                    LogException(log, e);
+                    LogException(1, log, e);
                 }
             }));
 
@@ -175,23 +175,25 @@ namespace RT.PropellerApi
 
         /// <summary>
         ///     Logs an exception.</summary>
+        /// <param name="verbosity">
+        ///     Verbosity level for the log message(s).</param>
         /// <param name="log">
         ///     Logger to log the exception to.</param>
         /// <param name="e">
         ///     The exception to log.</param>
-        public static void LogException(LoggerBase log, Exception e)
+        public static void LogException(uint verbosity, LoggerBase log, Exception e)
         {
             lock (log)
             {
-                log.Error(@"Exception: {0} ({1})".Fmt(e.Message, e.GetType().FullName));
-                log.Error(e.StackTrace);
+                log.Error(verbosity, @"Exception: {0} ({1})".Fmt(e.Message, e.GetType().FullName));
+                log.Error(verbosity, e.StackTrace);
                 var indent = 0;
                 while (e.InnerException != null)
                 {
                     indent += 4;
                     e = e.InnerException;
-                    log.Error(" -- Inner exception: {0} ({1})".Fmt(e.Message, e.GetType().FullName).Indent(indent));
-                    log.Error(e.StackTrace.NullOr(st => st.Indent(indent)));
+                    log.Error(verbosity, " -- Inner exception: {0} ({1})".Fmt(e.Message, e.GetType().FullName).Indent(indent));
+                    log.Error(verbosity, e.StackTrace.NullOr(st => st.Indent(indent)));
                 }
             }
         }

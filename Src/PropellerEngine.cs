@@ -121,8 +121,16 @@ namespace RT.Propeller
             lock (_log)
             {
                 if (req != null && resp != null)
+                {
+                    // Exceptions that happened in website code
                     _log.Error("Error in response for request {0}, status code {1}:".Fmt(req.Url.ToFull(), (int) resp.Status));
-                PropellerUtil.LogException(_log, exception);
+                    PropellerUtil.LogException(1, _log, exception);
+                }
+                else
+                {
+                    // Exceptions that happened in server code
+                    PropellerUtil.LogException(5, _log, exception);
+                }
             }
         }
 
@@ -135,7 +143,7 @@ namespace RT.Propeller
                 lock (_log)
                 {
                     _log.Error("Error in handler for request {0}:".Fmt(req.Url.ToFull()));
-                    PropellerUtil.LogException(_log, exception);
+                    PropellerUtil.LogException(1, _log, exception);
                 }
             }
             throw exception;
@@ -167,7 +175,7 @@ namespace RT.Propeller
                     catch (Exception e)
                     {
                         _log.Error("Error saving Propeller settings:");
-                        PropellerUtil.LogException(_log, e);
+                        PropellerUtil.LogException(1, _log, e);
                     }
                     _settingsSavedByModule = false;
                     _settingsLastChangedTime = File.GetLastWriteTimeUtc(_settingsPath);
@@ -219,7 +227,7 @@ namespace RT.Propeller
             }
             catch (Exception e)
             {
-                PropellerUtil.LogException(_log, e);
+                PropellerUtil.LogException(1, _log, e);
             }
         }
 
@@ -239,7 +247,7 @@ namespace RT.Propeller
             }
             catch (Exception e)
             {
-                PropellerUtil.LogException(_log ?? new ConsoleLogger(), e);
+                PropellerUtil.LogException(1, _log ?? new ConsoleLogger(), e);
                 throw;
             }
 
