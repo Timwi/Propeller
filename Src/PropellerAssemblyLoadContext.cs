@@ -71,9 +71,10 @@ namespace RT.Propeller
             }
             _log.Info(2, $"{fileCount} file(s) copied from {basePath} to {TempPathUsed}.");
 
-            _resolver = new AssemblyDependencyResolver(moduleSettings.ModuleDll);
+            var moduleTempFile = Path.Combine(TempPathUsed, Path.GetFileName(moduleSettings.ModuleDll));
+            _resolver = new AssemblyDependencyResolver(moduleTempFile);
 
-            var assembly = LoadFromAssemblyPath(moduleSettings.ModuleDll);
+            var assembly = LoadFromAssemblyPath(moduleTempFile);
             Type moduleType;
             if (moduleSettings.ModuleType != null)
             {
