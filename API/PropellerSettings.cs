@@ -81,6 +81,9 @@ namespace RT.PropellerApi
         /// <summary>Settings for this module. (Stored as JSON and passed to the module to be deserialized there.)</summary>
         public JsonValue Settings = null;
 
+        /// <summary>Disables the module without removing it from the settings.</summary>
+        public bool Disabled = false;
+
         /// <summary>Overrides <c>object.Tostring()</c>.</summary>
         public override string ToString()
         {

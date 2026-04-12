@@ -24,15 +24,13 @@
   <ItemGroup Condition="'$(Configuration)' == 'Debug-locallibs'">
     <ProjectReference Include="..\..\RT.CommandLine\Src\RT.CommandLine.csproj" />
     <ProjectReference Include="..\..\RT.SelfService\Src\RT.SelfService.csproj" />
-    <ProjectReference Include="..\..\RT.Util\RT.PostBuild\RT.PostBuild.csproj" />
     <ProjectReference Include="..\API\PropellerApi.csproj" />
   </ItemGroup>
 
   <ItemGroup Condition="'$(Configuration)' != 'Debug-locallibs'">
     <PackageReference Include="RT.CommandLine" Version="2.2.204" />
     <PackageReference Include="RT.SelfService" Version="1.1.37" />
-    <PackageReference Include="RT.PostBuild" Version="2.0.1826" />
-    <PackageReference Include="PropellerApi" Version="2.4.8" />
+    <PackageReference Include="PropellerApi" Version="2.5.0" />
   </ItemGroup>
 
   <Target Name="PostBuild" AfterTargets="PostBuildEvent">

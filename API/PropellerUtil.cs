@@ -37,8 +37,9 @@ namespace RT.PropellerApi
                 });
             }
 
-            if (settings.Modules.Length != 1)
-                throw new InvalidOperationException("Propeller Standalone mode can only accept a settings file that has exactly one module configuration.");
+            if (settings.Modules.Where(m => !m.Disabled).Count() != 1)
+                throw new InvalidOperationException("Propeller Standalone mode can only accept a settings file that has exactly one non-disabled module configuration.");
+            var moduleConfig = settings.Modules.First(m => !m.Disabled);
 
             var log = GetLogger(true, settings.LogFilePattern, settings.LogVerbosity);
             log.Info($"Running Propeller module {module.Name} in standalone mode.");
@@ -49,24 +50,24 @@ namespace RT.PropellerApi
             var server = new HttpServer(settings.ServerOptions) { Handler = resolver.Handle, PropagateExceptions = propagateExceptions };
             var pretendPluginPath = PathUtil.AppPathCombine(module.Name + ".dll");
 
-            module.Init(log, settings.Modules[0].Settings, new SettingsSaver(s =>
+            module.Init(log, moduleConfig.Settings, new SettingsSaver(s =>
             {
-                settings.Modules[0].Settings = s;
+                moduleConfig.Settings = s;
                 try { settings.Save(settingsPath); }
                 catch (Exception e)
                 {
-                    log.Error("Error saving settings for module {0}:".Fmt(settings.Modules[0].ModuleName));
+                    log.Error("Error saving settings for module {0}:".Fmt(moduleConfig.ModuleName));
                     LogException(1, log, e);
                 }
             }));
 
-            if (settings.Modules[0].Hooks.Length == 0)
+            if (moduleConfig.Hooks.Length == 0)
                 log.Warn("The settings did not configure any UrlHook for the module. It will not be accessible through any URL.");
             else
             {
-                foreach (var hook in settings.Modules[0].Hooks)
+                foreach (var hook in moduleConfig.Hooks)
                     resolver.Add(new UrlMapping(hook, module.Handle));
-                log.Info("Module URLs: " + settings.Modules[0].Hooks.JoinString("; "));
+                log.Info("Module URLs: " + moduleConfig.Hooks.JoinString("; "));
             }
 
             log.Info("Starting server on {0}.".Fmt(settings.ServerOptions.Endpoints.Select(ep => "port " + ep.Value.Port + (ep.Value.Secure ? " (HTTPS)" : " (HTTP)")).JoinString(", ")));

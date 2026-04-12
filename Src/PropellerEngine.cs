@@ -70,23 +70,24 @@ namespace RT.Propeller
             // Create a new instance of all the modules
             var newModules = new HashSet<PropellerAssemblyLoadContext>();
             foreach (var module in newSettings.Modules)
-            {
-                _log.Info("Initializing module: " + module.ModuleName);
-                try
+                if (!module.Disabled)
                 {
-                    var inf = new PropellerAssemblyLoadContext(_log, newSettings, module, new SettingsSaver(s =>
+                    _log.Info("Initializing module: " + module.ModuleName);
+                    try
                     {
-                        module.Settings = s;
-                        _settingsSavedByModule = true;
-                    }));
-                    newModules.Add(inf);
+                        var inf = new PropellerAssemblyLoadContext(_log, newSettings, module, new SettingsSaver(s =>
+                        {
+                            module.Settings = s;
+                            _settingsSavedByModule = true;
+                        }));
+                        newModules.Add(inf);
+                    }
+                    catch (Exception e)
+                    {
+                        _log.Error("Failed to initialize module {0}:".Fmt(module.ModuleName));
+                        _log.Exception(e);
+                    }
                 }
-                catch (Exception e)
-                {
-                    _log.Error("Failed to initialize module {0}:".Fmt(module.ModuleName));
-                    _log.Exception(e);
-                }
-            }
 
             // Switcheroo!
             lock (_lockObject)
