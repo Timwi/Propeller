@@ -30,7 +30,7 @@
   <ItemGroup Condition="'$(Configuration)' != 'Debug-locallibs'">
     <PackageReference Include="RT.CommandLine" Version="2.2.204" />
     <PackageReference Include="RT.SelfService" Version="1.1.37" />
-    <PackageReference Include="PropellerApi" Version="2.5.0" />
+    <PackageReference Include="PropellerApi" Version="2.7.0" />
   </ItemGroup>
 
   <Target Name="PostBuild" AfterTargets="PostBuildEvent">

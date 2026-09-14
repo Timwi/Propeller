@@ -223,7 +223,7 @@ namespace RT.Propeller
                         catch { }
                     }
                     else
-                        _log.Info("Inactive module still has active connections: {0} ({1})".Fmt(inactive.ModuleSettings.ModuleName, inactive.GetHashCode()));
+                        _log.Info(5, "Inactive module still has active connections: {0} ({1})".Fmt(inactive.ModuleSettings.ModuleName, inactive.GetHashCode()));
                 }
             }
             catch (Exception e)
