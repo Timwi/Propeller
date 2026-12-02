@@ -9,6 +9,7 @@
     <Authors>rstarkov;Timwi;caesay</Authors>
     <Description>Provides powerful, flexible and secure web-based functionality on global internet systems by leveraging dynamic API synergy through an extensible architecture.</Description>
     <LangVersion>latest</LangVersion>
+    <ThreadPoolMinThreads>32</ThreadPoolMinThreads>
 
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageProjectUrl>https://github.com/Timwi/Propeller</PackageProjectUrl>
@@ -30,7 +31,7 @@
   <ItemGroup Condition="'$(Configuration)' != 'Debug-locallibs'">
     <PackageReference Include="RT.CommandLine" Version="2.2.204" />
     <PackageReference Include="RT.SelfService" Version="1.1.37" />
-    <PackageReference Include="PropellerApi" Version="2.7.0" />
+    <PackageReference Include="PropellerApi" Version="2.8.0" />
   </ItemGroup>
 
   <Target Name="PostBuild" AfterTargets="PostBuildEvent">

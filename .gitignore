@@ -7,4 +7,5 @@ publish
 *.sln.cache
 *.orig
 Src/Properties/launchSettings.json
+FileServer/Properties/launchSettings.json
 Dependent Projects
